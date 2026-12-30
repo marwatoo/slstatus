@@ -70,17 +70,19 @@ static const char unknown_str[] = "n/a";
  * wifi_perc           WiFi signal in percent          interface name (wlan0)
  */
  
-static const char vol[] = "$HOME/.config/dwm/svol.sh";
-static const char sbr[] = "$HOME/.config/dwm/sbright.sh";
+static const char vol[] = "$HOME/.config/dwm/scripts/svol.sh";
+static const char sbr[] = "$HOME/.config/dwm/scripts/sbright.sh";
+static const char wifi[] = "$HOME/.config/dwm/scripts/wifi.sh";
 
 static const struct arg args[] = {
 	/* function format          argument */
-	{ run_command,   "^b#FF79C6^^c#222831^  ^d^^b#2C2E33^^c#FF79C6^%s ^d^",                   vol    },
-	//{ run_command,   "^b#8BE9FD^^c#222831^ 󰃞 ^d^^b#2C2E33^^c#8BE9FD^%s ^d^",                   sbr    },
-	{ datetime,      "^b#FFD700^^c#222831^ 󱑁 ^d^^b#2C2E33^^c#FFD700^ %s ^d^",                  "%R"   },
-	//{ keymap,        "^b#50FA7B^^c#222831^ 󰌌 ^d^^b#2C2E33^^c#50FA7B^ %s ^d^",                  ""     },
-	{ battery_state, "^b#FFB86C^^c#222831^ %s ^d^",                   "BAT0" },
-	{ battery_perc,  "^b#2C2E33^^c#FFB86C^ %s%%^d^ |",                 "BAT0" },
+	{ run_command,   "^b#FF79C6^^c#222831^|^d^^b#2C2E33^^c#FF79C6^%s ^d^",                   vol    },
+	{ datetime,      "^b#EA907A^^c#2C2E33^|^d^^b#2C2E33^^c#EA907A^ %s ^d^",                  "%R"   },
+	{ run_command,   "^b#1d99f3^^c#222831^|^d^^b#2C2E33^^c#1d99f3^ %s ^d^",                  wifi     },
+	{ keymap,   "^b#08D9D6^^c#222831^|^d^^b#2C2E33^^c#08D9D6^ %s ^d^",                  NULL     },
+	{ run_command,   "^b#FFD700^^c#222831^|^d^^b#2C2E33^^c#FFD700^ 󰃞%s ^d^",                  sbr     },
+	{ battery_state, "^b#BA94D1^^c#222831^|^d^ ^b#2C2E33^^c#BA94D1^%s^d^",                   							"BAT0" },
+	{ battery_perc,  "^b#2C2E33^^c#BA94D1^ %s%% ^d^",                						   "BAT0" },
 };
 
 
